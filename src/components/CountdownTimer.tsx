@@ -8,7 +8,7 @@ interface TimeLeft {
   isPast: boolean;
 }
 
-const TARGET_DATE = new Date('2027-05-08T10:00:00+08:00').getTime();
+const TARGET_DATE = new Date('2027-05-08T11:30:00+08:00').getTime();
 
 function computeTimeLeft(): TimeLeft {
   const now = Date.now();

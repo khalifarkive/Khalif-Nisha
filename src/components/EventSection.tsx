@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import {
   Check,
   Copy,
@@ -24,11 +25,11 @@ const GOOGLE_MAPS_URL =
 const WAZE_URL =
   'https://waze.com/ul?q=Asiana%20Grand%20Hall%20Selayang%20Emerald%20Avenue&navigate=yes';
 
-// Reception: Saturday, 8 May 2027, 12:00 PM - 4:00 PM MYT (UTC+8 => 04:00Z - 08:00Z)
+// Reception: Saturday, 8 May 2027, 11:30 AM - 4:00 PM MYT (UTC+8 => 03:30Z - 08:00Z)
 const GOOGLE_CALENDAR_URL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
   'Walimatul Urus: Khalif Idham & Nisha Rahayu'
-)}&dates=20270508T040000Z/20270508T080000Z&details=${encodeURIComponent(
-  'Wedding Reception of Khalif Idham & Nisha Rahayu. Jamuan Makan: 12:00 PM - 4:00 PM, Bersanding: 1:15 PM.'
+)}&dates=20270508T033000Z/20270508T080000Z&details=${encodeURIComponent(
+  'Walimatul Urus Khalif Idham & Nisha Rahayu. Kehadiran Tetamu: 11:30 pagi, Ketibaan Pengantin: 12:30 tengah hari, Majlis Berakhir: 4:00 petang.'
 )}&location=${encodeURIComponent(FULL_VENUE_LOCATION)}`;
 
 const RSVP_STORAGE_KEY = 'khalif_nisha_rsvp_preview_v1';
@@ -49,11 +50,11 @@ function downloadWeddingIcs() {
     'BEGIN:VEVENT',
     'UID:khalif-nisha-20270508@walimatulurus',
     'DTSTAMP:20261203T000000Z',
-    'DTSTART:20270508T040000Z',
+    'DTSTART:20270508T033000Z',
     'DTEND:20270508T080000Z',
     'SUMMARY:Walimatul Urus: Khalif Idham & Nisha Rahayu',
     `LOCATION:${FULL_VENUE_LOCATION.replace(/,/g, '\\,')}`,
-    'DESCRIPTION:Wedding Reception of Khalif Idham & Nisha Rahayu. Jamuan Makan 12:00 PM - 4:00 PM\\, Ketibaan & Bersanding at 1:15 PM.',
+    'DESCRIPTION:Walimatul Urus Khalif Idham & Nisha Rahayu. Kehadiran Tetamu 11:30 pagi\\, Ketibaan Pengantin 12:30 tengah hari\\, Majlis Berakhir 4:00 petang.',
     'BEGIN:VALARM',
     'TRIGGER:-P1D',
     'ACTION:DISPLAY',
@@ -147,7 +148,13 @@ export function EventSection() {
     >
       <div className="max-w-5xl mx-auto">
         {/* Formal Malay Invitation Opening */}
-        <div className="text-center max-w-2xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center max-w-2xl mx-auto"
+        >
           <p className="text-xs sm:text-sm tracking-[0.12em] text-[#7A5618] font-medium">
             Walimatul Urus · Invitation
           </p>
@@ -159,14 +166,27 @@ export function EventSection() {
             together with Eko Purnomo bin Bisri &amp; Eni Rahayu binti Slamet, warmly invite you to grace the
             wedding reception of our beloved children.
           </p>
-        </div>
+        </motion.div>
 
-        <BatikDivider className="my-12" />
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: false, amount: 0.4 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <BatikDivider className="my-12" />
+        </motion.div>
 
         {/* Two-Column Split: Ceremony Schedule & Venue Directions */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Atur Cara Majlis (Ceremony Schedule) */}
-          <div className="lg:col-span-5 bg-[#FAF6EE] border border-[#8B6636]/20 rounded-xl p-6 sm:p-8">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 bg-[#FAF6EE] border border-[#8B6636]/20 rounded-xl p-6 sm:p-8"
+          >
             <div className="flex items-center gap-2.5 text-[#7A5618] text-xs font-medium tracking-[0.1em]">
               <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Atur Cara Majlis · Program</span>
@@ -179,42 +199,37 @@ export function EventSection() {
               Selayang · Selangor
             </p>
 
-            <div className="mt-7 divide-y divide-[#8B6636]/15">
-              <div className="pb-4">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="font-medium text-[#241710]">Majlis Akad Nikah</span>
-                  <span className="text-sm text-[#7A5618] font-medium tabular-nums whitespace-nowrap">
-                    10:00 AM
-                  </span>
+            <div className="mt-8 mb-2 space-y-0">
+              {[
+                { time: '11:30 pagi', label: 'Kehadiran Tetamu' },
+                { time: '12:30 tengah hari', label: 'Ketibaan Pengantin' },
+                { time: '4:00 petang', label: 'Majlis Berakhir' },
+              ].map((item, idx, arr) => (
+                <div
+                  key={item.time}
+                  className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-x-4 sm:gap-x-5"
+                >
+                  <div className="py-3 text-right font-display text-lg sm:text-xl text-[#5A4030] tabular-nums leading-snug">
+                    {item.time}
+                  </div>
+                  <div className="relative flex flex-col items-center" aria-hidden="true">
+                    <span
+                      className={`w-px flex-1 ${
+                        idx === 0 ? 'bg-transparent' : 'bg-[#A67C2E]/45'
+                      }`}
+                    />
+                    <span className="h-3 w-3 rounded-full bg-[#7A5618] ring-2 ring-[#FAF6EE] shrink-0" />
+                    <span
+                      className={`w-px flex-1 ${
+                        idx === arr.length - 1 ? 'bg-transparent' : 'bg-[#A67C2E]/45'
+                      }`}
+                    />
+                  </div>
+                  <div className="py-3 text-left font-display text-lg sm:text-xl font-medium text-[#241710] leading-snug">
+                    {item.label}
+                  </div>
                 </div>
-                <p className="mt-1 text-sm text-[#5A4030]">
-                  Solemnization ceremony for immediate family and close elders at the main timber pavilion.
-                </p>
-              </div>
-
-              <div className="py-4">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="font-medium text-[#241710]">Jamuan Makan &amp; Reception</span>
-                  <span className="text-sm text-[#7A5618] font-medium tabular-nums whitespace-nowrap">
-                    12:00 PM – 4:00 PM
-                  </span>
-                </div>
-                <p className="mt-1 text-sm text-[#5A4030]">
-                  Traditional Malay wedding feast featuring nasi minyak, daging rendang tok, and heritage kuih.
-                </p>
-              </div>
-
-              <div className="pt-4">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="font-medium text-[#241710]">Ketibaan &amp; Bersanding</span>
-                  <span className="text-sm text-[#7A5618] font-medium tabular-nums whitespace-nowrap">
-                    1:15 PM
-                  </span>
-                </div>
-                <p className="mt-1 text-sm text-[#5A4030]">
-                  Kompang procession, merenjis blessing, and family photo session at the Pelamin.
-                </p>
-              </div>
+              ))}
             </div>
 
             <div className="mt-6 pt-5 border-t border-[#8B6636]/15 flex items-start gap-3 text-sm text-[#5A4030]">
@@ -224,10 +239,16 @@ export function EventSection() {
                 Baju Batik, Baju Kurung, Kebaya, atau Berkolar.
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Venue & Directions */}
-          <div className="lg:col-span-7 bg-[#FAF6EE] border border-[#8B6636]/20 rounded-xl p-6 sm:p-8">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 bg-[#FAF6EE] border border-[#8B6636]/20 rounded-xl p-6 sm:p-8"
+          >
             <div className="flex items-center gap-2.5 text-[#7A5618] text-xs font-medium tracking-[0.1em]">
               <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Lokasi &amp; Arah · Venue Directions</span>
@@ -280,12 +301,16 @@ export function EventSection() {
                 )}
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Interactive RSVP & Phone Calendar Reminder */}
-        <div
+        <motion.div
           id="rsvp-slot"
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10 bg-[#FAF6EE] border border-[#8B6636]/20 rounded-xl p-6 sm:p-8"
         >
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-5 border-b border-[#8B6636]/15">
@@ -438,7 +463,7 @@ export function EventSection() {
               )}
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -229,7 +229,13 @@ export default function App() {
             </div>
 
             {/* Mobile Editorial Couple Caption (below TV frame on mobile only) */}
-            <div className="mt-5 text-center sm:hidden">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-5 text-center sm:hidden"
+            >
               <p className="text-xs tracking-[0.14em] text-[#7A5618] font-medium">
                 Walimatul Urus · The Wedding of
               </p>
@@ -239,12 +245,18 @@ export default function App() {
               <p className="mt-1.5 text-xs text-[#5A4030]">
                 Saturday, 8 May 2027 · Selayang, Selangor
               </p>
-            </div>
+            </motion.div>
 
             {/* Countdown Timer Directly Anchored Below the Portrait */}
-            <div className="mt-5 sm:mt-6">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-5 sm:mt-6"
+            >
               <CountdownTimer />
-            </div>
+            </motion.div>
           </div>
         </section>
 

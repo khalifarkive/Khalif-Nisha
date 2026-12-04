@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Heart, Image as ImageIcon, Send, X } from 'lucide-react';
 import { BatikDivider } from './BatikMotifs';
 
@@ -275,7 +276,13 @@ export function GalleryAndGuestbookSection({
 
         {/* Guestbook (Buku Tetamu) */}
         <div id="guestbook" className="scroll-mt-20">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
+          >
             <div>
               <p className="text-xs sm:text-sm tracking-[0.12em] text-[#7A5618] font-medium">
                 Buku Tetamu · Guestbook
@@ -306,13 +313,17 @@ export function GalleryAndGuestbookSection({
                 </button>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Wish Composer Form */}
-            <form
+            <motion.form
               onSubmit={handleSubmitWish}
               noValidate
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5 bg-[#F3ECE0]/70 border border-[#8B6636]/20 rounded-xl p-6 sm:p-7"
             >
               <h3 className="font-display text-2xl font-semibold text-[#241710]">
@@ -401,7 +412,7 @@ export function GalleryAndGuestbookSection({
                   Post Wish to Guestbook
                 </button>
               </div>
-            </form>
+            </motion.form>
 
             {/* Wishes Feed */}
             <div className="lg:col-span-7 space-y-4">
@@ -410,9 +421,17 @@ export function GalleryAndGuestbookSection({
                   No wishes in this category yet. Be the first to leave a blessing.
                 </div>
               ) : (
-                filteredWishes.map((wish) => (
-                  <article
+                filteredWishes.map((wish, idx) => (
+                  <motion.article
                     key={wish.id}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.15 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: Math.min(idx * 0.06, 0.24),
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
                     className="border border-[#8B6636]/20 bg-[#FAF6EE] rounded-xl p-5 sm:p-6"
                   >
                     <p className="text-[15px] leading-relaxed text-[#241710]">
@@ -425,7 +444,7 @@ export function GalleryAndGuestbookSection({
                       <span aria-hidden="true">·</span>
                       <span>{wish.createdAt}</span>
                     </div>
-                  </article>
+                  </motion.article>
                 ))
               )}
             </div>
