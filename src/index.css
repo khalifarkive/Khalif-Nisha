@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-ivory: #FAF6EE;
+  --color-parchment: #F3ECE0;
+  --color-kayu: #241710;
+  --color-umber: #5A4030;
+  --color-gold: #A67C2E;
+  --color-gold-bright: #C29642;
+  --color-gold-deep: #7A5618;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF6EE;
+    color: #241710;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle repeating batik kawung micro-pattern for heritage divider bands */
+.bg-batik-kawung {
+  background-color: #F3ECE0;
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23A67C2E' stroke-opacity='0.14' stroke-width='1'%3E%3Ccircle cx='24' cy='24' r='10'/%3E%3Cellipse cx='24' cy='10' rx='6' ry='10'/%3E%3Cellipse cx='24' cy='38' rx='6' ry='10'/%3E%3Cellipse cx='10' cy='24' rx='10' ry='6'/%3E%3Cellipse cx='38' cy='24' rx='10' ry='6'/%3E%3Ccircle cx='24' cy='24' r='2.5' fill='%23A67C2E' fill-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bg-batik-subtle {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238B6636' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M32 4 C38 14, 50 26, 60 32 C50 38, 38 50, 32 60 C26 50, 14 38, 4 32 C14 26, 26 14, 32 4 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Ccircle cx='32' cy='32' r='18' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bg-walnut-cabinet {
+  background-color: #4e2d19;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 235, 205, 0.03) 0px,
+      rgba(255, 235, 205, 0.03) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(135deg, #6b4228 0%, #4e2d19 52%, #391f10 100%);
+}
+
+.bg-tambour-slats {
+  background-color: #462817;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #2c170c 0px,
+    #2c170c 1.5px,
+    #633d25 1.5px,
+    #633d25 5px,
+    #4b2c19 5px,
+    #4b2c19 11px,
+    #241209 11px,
+    #241209 12px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

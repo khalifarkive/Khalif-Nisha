@@ -1,0 +1,6 @@
+{
+  "name": "Aiman & Safiya — Walimatul Urus",
+  "description": "A traditional Malay wedding invitation landing page featuring a couple portrait, live countdown, event schedule, venue directions, photo gallery, and guestbook.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
